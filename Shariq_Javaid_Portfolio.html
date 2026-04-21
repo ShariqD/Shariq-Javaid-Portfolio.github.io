@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shariq Javaid – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0A0A0F;--cream:#F7F4EE;--gold:#C9922A;--gold2:#E8B84B;--steel:#1A2333;--ice:#E8F0F8;--slate:#6B7A8D;--accent:#1B4FD8;--white:#FFFFFF}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--ink);overflow-x:hidden}
+.hero{min-height:100vh;background:var(--steel);position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,180,100,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,180,100,.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-corner{position:absolute;top:0;right:0;width:480px;height:480px;border-left:1px solid rgba(201,146,42,.25);border-bottom:1px solid rgba(201,146,42,.25);border-radius:0 0 0 100%}
+.hero-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero-inner{position:relative;z-index:2;padding:80px 72px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(201,146,42,.12);border:1px solid rgba(201,146,42,.3);color:var(--gold2);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;padding:8px 18px;border-radius:2px;margin-bottom:36px;text-transform:uppercase}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--gold2);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(52px,7vw,90px);font-weight:900;color:var(--white);line-height:.95;letter-spacing:-.02em;margin-bottom:8px}
+.hero-name em{font-style:normal;color:var(--gold2)}
+.hero-sub{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:300;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-bottom:48px}
+.roles-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px}
+.role-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-size:12px;font-weight:500;padding:7px 16px;border-radius:2px;transition:all .25s}
+.role-pill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.hero-stats{display:flex;gap:48px}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold2);line-height:1}
+.stat-label{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hero-scroll{position:absolute;bottom:40px;left:72px;display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.scroll-line{width:40px;height:1px;background:rgba(255,255,255,.2)}
+.contact-strip{position:absolute;right:72px;bottom:40px;display:flex;gap:24px}
+.c-link{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.1em;text-decoration:none}
+.section{padding:100px 72px}
+.sec-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:60px}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text{font-size:18px;line-height:1.8;color:#2C2C2C;font-weight:300}
+.about-text strong{font-weight:500;color:var(--ink)}
+.about-quote{margin-top:32px;padding-left:24px;border-left:3px solid var(--gold);font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--steel);line-height:1.5}
+.identity-card{background:var(--steel);padding:40px;border-radius:2px;margin-bottom:24px}
+.id-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.id-row:last-child{border-bottom:none}
+.id-key{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase}
+.id-val{font-size:13px;color:rgba(255,255,255,.85);font-weight:500}
+.edu-card{background:var(--ice);padding:28px 32px;border-radius:2px;border-left:3px solid var(--accent);margin-bottom:12px}
+.edu-deg{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.edu-school{font-size:16px;font-weight:500;color:var(--ink)}
+.edu-year{font-size:12px;color:var(--slate);margin-top:4px}
+.expertise{background:var(--ink)}
+.expertise .sec-label{color:var(--gold2)}
+.expertise .sec-label::before{background:var(--gold2)}
+.expertise .sec-title{color:var(--white)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.exp-card{background:var(--ink);padding:48px 40px;transition:background .3s;position:relative;overflow:hidden}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent;transition:background .3s}
+.exp-card:hover{background:#0F1520}
+.exp-card:hover::before{background:var(--gold)}
+.exp-icon{font-size:28px;margin-bottom:20px;opacity:.7}
+.exp-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:12px}
+.exp-desc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.exp-tag{font-family:'Space Mono',monospace;font-size:9px;color:var(--gold2);border:1px solid rgba(201,146,42,.25);padding:4px 10px;border-radius:1px;letter-spacing:.08em}
+.skills-section{background:var(--cream)}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.skill-group-title{font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+.skill-bar-row{margin-bottom:18px}
+.skill-name-row{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-name{font-size:14px;font-weight:500;color:var(--ink)}
+.skill-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--slate)}
+.skill-track{height:3px;background:rgba(0,0,0,.08)}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--steel),var(--accent));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.tech-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.tech-chip{background:var(--white);border:1px solid rgba(0,0,0,.1);color:var(--ink);font-size:12px;font-weight:500;padding:8px 16px;border-radius:2px;transition:all .2s}
+.tech-chip:hover{background:var(--steel);color:var(--white)}
+.tech-chip.gold{background:var(--gold);border-color:var(--gold);color:var(--white)}
+.aws-section{background:#0F1520}
+.aws-section .sec-label{color:var(--gold2)}
+.aws-section .sec-label::before{background:var(--gold2)}
+.aws-section .sec-title{color:var(--white)}
+.aws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.aws-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:28px 24px;border-radius:2px;transition:all .3s}
+.aws-card:hover{background:rgba(201,146,42,.08);border-color:rgba(201,146,42,.3)}
+.aws-service{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold2);letter-spacing:.1em;margin-bottom:8px}
+.aws-name{font-size:14px;font-weight:500;color:rgba(255,255,255,.8)}
+.aws-tagline{font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;line-height:1.5}
+.approach-section{background:var(--white)}
+.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,0,0,.06)}
+.ap-card{background:var(--white);padding:48px 36px;transition:all .3s}
+.ap-card:hover{background:var(--steel)}
+.ap-card:hover .ap-num{color:var(--gold)}
+.ap-card:hover .ap-title{color:var(--white)}
+.ap-card:hover .ap-text{color:rgba(255,255,255,.5)}
+.ap-num{font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:rgba(0,0,0,.06);line-height:1;margin-bottom:16px;transition:color .3s}
+.ap-title{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px;transition:color .3s}
+.ap-text{font-size:13px;color:var(--slate);line-height:1.7;transition:color .3s}
+.lang-row{display:flex;gap:24px;flex-wrap:wrap}
+.lang-item{display:flex;align-items:center;gap:16px;background:var(--ice);padding:20px 28px;border-radius:2px;flex:1;min-width:200px}
+.lang-flag{font-size:24px}
+.lang-name{font-size:16px;font-weight:600;color:var(--ink)}
+.lang-level{font-size:12px;color:var(--slate);margin-top:2px}
+.cta-section{background:var(--gold);padding:80px 72px;text-align:center}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:900;color:var(--ink);margin-bottom:20px;line-height:1.1}
+.cta-sub{font-size:18px;color:rgba(10,10,15,.6);margin-bottom:40px;font-weight:300}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--ink);color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:16px 40px;border:none;cursor:pointer}
+.btn-secondary{background:transparent;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:16px 40px;border:2px solid var(--ink);cursor:pointer}
+footer{background:var(--ink);padding:48px 72px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--white)}
+.footer-name em{color:var(--gold2);font-style:normal}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-links{display:flex;gap:24px}
+.footer-link{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}
+@media(max-width:768px){
+  .hero-inner,.section,.cta-section,footer{padding-left:24px;padding-right:24px}
+  .about-wrap,.skills-wrap{grid-template-columns:1fr}
+  .exp-grid,.approach-grid{grid-template-columns:1fr}
+  .aws-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:24px}
+  .contact-strip{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-corner"></div>
+  <div class="hero-dot" style="top:180px;right:200px"></div>
+  <div class="hero-dot" style="top:320px;right:340px;opacity:.4;width:4px;height:4px"></div>
+  <div class="hero-dot" style="bottom:200px;right:120px;opacity:.6"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span></span>Available for Opportunities · Lahore, Pakistan</div>
+    <div class="hero-name">Shariq<br><em>Javaid</em></div>
+    <div class="hero-sub">Full Stack · AI Engineer · Cloud Architect</div>
+    <div class="roles-row">
+      <div class="role-pill">Full Stack Developer</div>
+      <div class="role-pill">AI Engineer & Researcher</div>
+      <div class="role-pill">Marketing & AI Specialist</div>
+      <div class="role-pill">AWS Cloud Architect</div>
+      <div class="role-pill">AI Deployment & Scalable Systems</div>
+      <div class="role-pill">Cloud Engineering</div>
+      <div class="role-pill">HR & Admin Professional</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">4+</div><div class="stat-label">Years Building</div></div>
+      <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Domains Mastered</div></div>
+      <div class="stat-item"><div class="stat-num">MS</div><div class="stat-label">AI at LUMS</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll to explore</div>
+  <div class="contact-strip">
+    <a class="c-link" href="mailto:shariqjavaid3@gmail.com">shariqjavaid3@gmail.com</a>
+    <span class="c-link">Lahore, Punjab · PK</span>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream)">
+  <div class="sec-label">Who I Am</div>
+  <div class="about-wrap">
+    <div>
+      <div class="sec-title" style="margin-bottom:32px">A builder who thinks<br>in systems.</div>
+      <div class="about-text">
+        I am a <strong>CS graduate from UMT (2026)</strong> currently doing my <strong>MS in Artificial Intelligence at LUMS</strong>. Over the last four years I have built full-stack web apps, mobile apps, deployed cloud infrastructure on AWS, and worked across AI/ML pipelines — not because I had to, but because I genuinely want to understand how things fit together.<br><br>
+        I adapt fast, take ownership, and bring the same intensity whether leading a team or writing backend code. I do not just complete tasks — I make sure the work is worth something.
+      </div>
+      <div class="about-quote">"I don't specialise in one thing. I specialise in making things work."</div>
+    </div>
+    <div>
+      <div class="identity-card">
+        <div class="id-row"><span class="id-key">Full Name</span><span class="id-val">Shariq Javaid</span></div>
+        <div class="id-row"><span class="id-key">Father's Name</span><span class="id-val">Muhammad Javaid Iqbal</span></div>
+        <div class="id-row"><span class="id-key">Age</span><span class="id-val">23 years</span></div>
+        <div class="id-row"><span class="id-key">Location</span><span class="id-val">Shahdara, Lahore, Pakistan</span></div>
+        <div class="id-row"><span class="id-key">Email</span><span class="id-val">shariqjavaid3@gmail.com</span></div>
+        <div class="id-row"><span class="id-key">Status</span><span class="id-val" style="color:#4CAF50">Open to Work</span></div>
+      </div>
+      <div class="edu-card"><div class="edu-deg">Currently Enrolled</div><div class="edu-school">MS in Artificial Intelligence</div><div class="edu-year">LUMS · 2026 – Present</div></div>
+      <div class="edu-card" style="border-color:var(--gold)"><div class="edu-deg" style="color:var(--gold)">Graduated</div><div class="edu-school">BS Computer Science</div><div class="edu-year">UMT · 2022 – 2026</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section expertise">
+  <div class="sec-label">What I Do</div>
+  <div class="sec-title">Seven Domains.<br>One Person.</div>
+  <div class="exp-grid">
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">Full Stack Development</div><div class="exp-desc">End-to-end web applications from database schema to pixel-perfect UI. React, Node.js, Express, REST APIs, MySQL, MongoDB.</div><div class="exp-tags"><span class="exp-tag">React.js</span><span class="exp-tag">Node.js</span><span class="exp-tag">REST API</span><span class="exp-tag">SQL</span></div></div>
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">AI Engineering & Research</div><div class="exp-desc">ML pipelines, model training, NLP and computer vision. Python, TensorFlow, Scikit-learn, Pandas. Currently deepening at LUMS MS level.</div><div class="exp-tags"><span class="exp-tag">TensorFlow</span><span class="exp-tag">Scikit-learn</span><span class="exp-tag">NLP</span><span class="exp-tag">Python</span></div></div>
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">AWS Cloud Architecture</div><div class="exp-desc">Designing and deploying scalable cloud systems on AWS. EC2, S3, Lambda, and cloud-native patterns for production-grade deployments.</div><div class="exp-tags"><span class="exp-tag">AWS EC2</span><span class="exp-tag">S3</span><span class="exp-tag">Lambda</span><span class="exp-tag">IAM</span></div></div>
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">Mobile App Development</div><div class="exp-desc">Cross-platform apps for Android and iOS with Flutter. State management, API integration, clean architecture, full deployment lifecycle.</div><div class="exp-tags"><span class="exp-tag">Flutter</span><span class="exp-tag">Dart</span><span class="exp-tag">Android</span><span class="exp-tag">iOS</span></div></div>
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">Marketing & AI</div><div class="exp-desc">Applying AI tools and automation to marketing workflows. Data-driven campaign thinking, content strategy, performance analytics.</div><div class="exp-tags"><span class="exp-tag">AI Tools</span><span class="exp-tag">Automation</span><span class="exp-tag">Analytics</span></div></div>
+    <div class="exp-card"><div class="exp-icon">&#9670;</div><div class="exp-title">HR & Administration</div><div class="exp-desc">Team coordination, administrative workflow management, documentation, and organisational communication. Strong interpersonal skills.</div><div class="exp-tags"><span class="exp-tag">Team Lead</span><span class="exp-tag">Documentation</span><span class="exp-tag">Coordination</span></div></div>
+  </div>
+</div>
+
+<div class="section skills-section">
+  <div class="sec-label">Technical Skills</div>
+  <div class="sec-title">Built across<br>the full stack.</div>
+  <div class="skills-wrap">
+    <div>
+      <div class="skill-group-title">Core Proficiencies</div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-w=".90"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">Python & ML Libraries</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-w=".85"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">React.js / Node.js</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-w=".88"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">Flutter / Dart</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-w=".80"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">AWS Cloud Services</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-w=".75"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-name-row"><span class="skill-name">SQL & NoSQL Databases</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w=".82"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-group-title">Technology Stack</div>
+      <div class="tech-cloud">
+        <div class="tech-chip gold">AWS</div><div class="tech-chip">React.js</div><div class="tech-chip">Node.js</div><div class="tech-chip">Flutter</div><div class="tech-chip">Python</div><div class="tech-chip">TensorFlow</div><div class="tech-chip">TypeScript</div><div class="tech-chip">Java</div><div class="tech-chip">C/C++</div><div class="tech-chip">MongoDB</div><div class="tech-chip">MySQL</div><div class="tech-chip">Git / GitHub</div><div class="tech-chip">REST APIs</div><div class="tech-chip">Scikit-learn</div><div class="tech-chip">Pandas</div><div class="tech-chip">NumPy</div><div class="tech-chip">DLD</div><div class="tech-chip">Agile/Scrum</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section aws-section">
+  <div class="sec-label">Cloud Expertise</div>
+  <div class="sec-title">AWS Architecture<br>& Deployment.</div>
+  <div class="aws-grid">
+    <div class="aws-card"><div class="aws-service">Compute</div><div class="aws-name">EC2</div><div class="aws-tagline">Virtual servers, auto-scaling groups, load balancers</div></div>
+    <div class="aws-card"><div class="aws-service">Storage</div><div class="aws-name">S3</div><div class="aws-tagline">Object storage, static hosting, bucket policies</div></div>
+    <div class="aws-card"><div class="aws-service">Serverless</div><div class="aws-name">Lambda</div><div class="aws-tagline">Event-driven functions, API triggers, cost-efficient compute</div></div>
+    <div class="aws-card"><div class="aws-service">Security</div><div class="aws-name">IAM</div><div class="aws-tagline">Roles, policies, least-privilege access control</div></div>
+    <div class="aws-card"><div class="aws-service">Database</div><div class="aws-name">RDS</div><div class="aws-tagline">Managed relational databases, automated backups</div></div>
+    <div class="aws-card"><div class="aws-service">Delivery</div><div class="aws-name">CloudFront</div><div class="aws-tagline">Global CDN, edge caching, HTTPS distribution</div></div>
+    <div class="aws-card"><div class="aws-service">Networking</div><div class="aws-name">VPC</div><div class="aws-tagline">Isolated networks, subnets, security groups</div></div>
+    <div class="aws-card"><div class="aws-service">Monitoring</div><div class="aws-name">CloudWatch</div><div class="aws-tagline">Logs, metrics, alarms, dashboards</div></div>
+  </div>
+</div>
+
+<div class="section approach-section">
+  <div class="sec-label">My Approach</div>
+  <div class="sec-title">How I work.</div>
+  <div class="approach-grid">
+    <div class="ap-card"><div class="ap-num">01</div><div class="ap-title">Understand before building</div><div class="ap-text">I spend time on the problem before writing any code. Good questions lead to better architecture.</div></div>
+    <div class="ap-card"><div class="ap-num">02</div><div class="ap-title">Own it completely</div><div class="ap-text">If I am on a project, I care about it from first commit to production. Bugs in my work are my problem to fix.</div></div>
+    <div class="ap-card"><div class="ap-num">03</div><div class="ap-title">Adapt fast, stay calm</div><div class="ap-text">Requirements change, tools break. New stack? I'll learn it. Unclear brief? I'll ask the right questions.</div></div>
+    <div class="ap-card"><div class="ap-num">04</div><div class="ap-title">Lead when needed</div><div class="ap-text">I have led group projects. I know how to keep people aligned without being overbearing.</div></div>
+    <div class="ap-card"><div class="ap-num">05</div><div class="ap-title">Learn constantly</div><div class="ap-text">Started German recently. Doing an MS in AI while already working. I start, and figure it out along the way.</div></div>
+    <div class="ap-card"><div class="ap-num">06</div><div class="ap-title">Deliver real value</div><div class="ap-text">What matters is whether the work was worth something to the person who needed it.</div></div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);padding-bottom:60px">
+  <div class="sec-label">Languages</div>
+  <div class="sec-title" style="margin-bottom:32px">Communication.</div>
+  <div class="lang-row">
+    <div class="lang-item"><div class="lang-flag">🇵🇰</div><div><div class="lang-name">Urdu</div><div class="lang-level">Native language</div></div></div>
+    <div class="lang-item"><div class="lang-flag">🇬🇧</div><div><div class="lang-name">English</div><div class="lang-level">Fluent — professional use</div></div></div>
+    <div class="lang-item"><div class="lang-flag">🇩🇪</div><div><div class="lang-name">German</div><div class="lang-level">Beginner — currently learning</div></div></div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="cta-title">Let's build<br>something real.</div>
+  <div class="cta-sub">Open to full-time roles, freelance projects, and research collaborations.</div>
+  <div class="cta-btns">
+    <a href="mailto:shariqjavaid3@gmail.com"><button class="btn-primary">Get In Touch</button></a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-name">Shariq <em>Javaid</em></div>
+  <div class="footer-links">
+    <a class="footer-link" href="mailto:shariqjavaid3@gmail.com">shariqjavaid3@gmail.com</a>
+    <span class="footer-link">Lahore, Pakistan</span>
+    <span class="footer-link">S/O Muhammad Javaid Iqbal</span>
+  </div>
+  <div class="footer-copy">Portfolio 2026</div>
+</footer>
+
+<script>
+const fills=document.querySelectorAll('.skill-fill');
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const w=e.target.getAttribute('data-w');e.target.style.transform=`scaleX(${w})`;}}); },{threshold:.1});
+fills.forEach(f=>io.observe(f));
+</script>
+</body>
+</html>
